@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta property="og:title" content="FINCHAIN: A Symbolic Benchmark for Verifiable Chain-of-Thought">
-  <meta property="og:description" content="Official website for the FINCHAIN research paper from MBZUAI NLP group.">
-  <meta property="og:image" content="https://mbzuai-nlp.github.io/finchain/assets/logo.png">
+  <meta name="description" content="ACL 2026 Main · Oral. FinChain tests how language models solve 2,900 financial problems across 58 topics. ChainEval assesses intermediate calculations and final answers.">
+  <meta property="og:title" content="FinChain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning">
+  <meta property="og:description" content="ACL 2026 Main · Oral. FinChain tests how language models solve 2,900 financial problems across 58 topics. ChainEval assesses intermediate calculations and final answers.">
+  <meta property="og:image" content="https://mbzuai-nlp.github.io/finchain/static/images/template-example.png">
   <meta property="og:url" content="https://mbzuai-nlp.github.io/finchain/">
   <meta property="og:type" content="website">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FINCHAIN: A Symbolic Benchmark for Verifiable Chain-of-Thought">
-  <meta name="twitter:description" content="Official website for the FINCHAIN research paper from MBZUAI NLP group.">
-  <meta name="twitter:image" content="https://mbzuai-nlp.github.io/finchain/assets/logo.png">
+  <meta name="twitter:title" content="FinChain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning">
+  <meta name="twitter:description" content="ACL 2026 Main · Oral. FinChain tests how language models solve 2,900 financial problems across 58 topics. ChainEval assesses intermediate calculations and final answers.">
+  <meta name="twitter:image" content="https://mbzuai-nlp.github.io/finchain/static/images/template-example.png">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FINCHAIN: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning</title>
+  <title>FinChain | ACL 2026 Main · Oral</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -34,19 +35,26 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
+  <link rel="icon" href="./static/images/favicon.ico">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <style>
+    .publication-venue { margin: 0 auto 1rem; font-size: 1.1rem; }
+    .publication-venue a, .publication-authors a { color: #155f9c !important; }
+    .publication-venue a:hover, .content a:hover { text-decoration: underline; }
+    .author-note { margin: .8rem 0; font-size: .9rem; }
+    .publication-title { text-wrap: balance; }
+    .result-table { max-width: 32rem; margin: auto; font-variant-numeric: tabular-nums; }
+    .result-table th:not(:first-child), .result-table td:not(:first-child) { text-align: right; }
+    .content pre { overflow-x: auto; }
+    @media (max-width: 600px) {
+      .title.publication-title { font-size: 1.9rem; line-height: 1.15; }
+      .hero-body, .section { padding: 1.8rem 1rem; }
+      .publication-authors.is-size-5 { font-size: 1.05rem !important; }
+      .result-table { font-size: .9rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -55,33 +63,34 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
+          <p class="publication-venue"><a href="https://aclanthology.org/2026.acl-long.662/">ACL 2026 Main · Oral</a> · Long Paper</p>
           <h1 class="title is-1 publication-title">FinChain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning</h1>
           <div class="is-size-5 publication-authors"><span class="author-block">
-            <a href="https://scholar.google.com/citations?user=W9mk-R4AAAAJ&hl=en" target="_blank">Zhuohan Xie</a><sup>1</sup>,
+            <a href="https://scholar.google.com/citations?user=W9mk-R4AAAAJ&hl=en" target="_blank" rel="noopener">Zhuohan Xie</a><sup>1</sup>,
             </span>
             <span class="author-block">
               <a href="https://scholar.google.com/citations?user=JpCH1x0AAAAJ&hl=en">Daniil Orel</a><sup>1*</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=_bKiafcAAAAJ&hl=en" target="_blank">Rushil Thareja</a><sup>1*</sup>,
+              <a href="https://scholar.google.com/citations?user=_bKiafcAAAAJ&hl=en" target="_blank" rel="noopener">Rushil Thareja</a><sup>1*</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=TNJYdd8AAAAJ&hl=en&oi=ao" target="_blank">Dhruv Sahnan</a><sup>1*</sup>,
+              <a href="https://scholar.google.com/citations?user=TNJYdd8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dhruv Sahnan</a><sup>1*</sup>,
             </span>
             <span class="author-block">
-              <a href="https://www.linkedin.com/in/hachem-madmoun-835b94110/" target="_blank">Hachem Madmoun</a><sup>1,2</sup>,
+              <a href="https://www.linkedin.com/in/hachem-madmoun-835b94110/" target="_blank" rel="noopener">Hachem Madmoun</a><sup>1,2</sup>,
             </span>
             <span class="author-block">
               <a href="https://scholar.google.co.jp/citations?user=s78gW7kAAAAJ&hl=en">Fan Zhang</a><sup>3</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=GOOXm9gAAAAJ&hl=en" target="_blank">Debopriyo Banerjee</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=GOOXm9gAAAAJ&hl=en" target="_blank" rel="noopener">Debopriyo Banerjee</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://openreview.net/profile?id=~Georgi_Nenkov_Georgiev1" target="_blank">Georgi Georgiev</a><sup>4</sup>,
+              <a href="https://openreview.net/profile?id=~Georgi_Nenkov_Georgiev1" target="_blank" rel="noopener">Georgi Georgiev</a><sup>4</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=NDpX8v8AAAAJ&hl=en">Xueqing Peng</a><sup>5</sup>,
+              <a href="https://scholar.google.com/citations?user=NDpX8v8AAAAJ&hl=en">Xueqing Peng</a><sup>5†</sup>,
             </span>
             <span class="author-block">
               <a href="https://scholar.google.com/citations?user=EYKXSgUAAAAJ&hl=en">Lingfei Qian</a><sup>5</sup>,
@@ -90,50 +99,51 @@
               <a href="https://scholar.google.com/citations?user=SnQ_CycAAAAJ&hl=en">Jimin Huang</a><sup>5</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=yRNsFuMAAAAJ&hl=en" target="_blank">Jinyan Su</a><sup>6</sup>,
+              <a href="https://scholar.google.com/citations?user=yRNsFuMAAAAJ&hl=en" target="_blank" rel="noopener">Jinyan Su</a><sup>6</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=GaikUuEAAAAJ&hl=en" target="_blank">Aaryamonvikram Singh</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=GaikUuEAAAAJ&hl=en" target="_blank" rel="noopener">Aaryamonvikram Singh</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=BozhDOcAAAAJ&hl=en" target="_blank">Rui Xing</a><sup>7</sup>,
+              <a href="https://scholar.google.com/citations?user=BozhDOcAAAAJ&hl=en" target="_blank" rel="noopener">Rui Xing</a><sup>7</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=ic1jai8AAAAJ&hl=en" target="_blank">Rania Elbadry</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=ic1jai8AAAAJ&hl=en" target="_blank" rel="noopener">Rania Elbadry</a><sup>1</sup>,
             </span>
             <span class="author-block">
               Chen Xu<sup>5</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=IqfgexsAAAAJ&hl=en" target="_blank">Haonan Li</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=IqfgexsAAAAJ&hl=en" target="_blank" rel="noopener">Haonan Li</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=RA9l3s4AAAAJ&hl=id" target="_blank">Fajri Koto</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=RA9l3s4AAAAJ&hl=id" target="_blank" rel="noopener">Fajri Koto</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=o5YAI9wAAAAJ&hl=en" target="_blank">Ivan Koychev</a><sup>4</sup>,
+              <a href="https://scholar.google.com/citations?user=o5YAI9wAAAAJ&hl=en" target="_blank" rel="noopener">Ivan Koychev</a><sup>4</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=C5S9JnIAAAAJ&hl=en" target="_blank">Tanmoy Chakraborty</a><sup>8</sup>,
+              <a href="https://scholar.google.com/citations?user=C5S9JnIAAAAJ&hl=en" target="_blank" rel="noopener">Tanmoy Chakraborty</a><sup>8</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=8MshEYoAAAAJ&hl=en" target="_blank">Yuxia Wang</a><sup>9</sup>,
+              <a href="https://scholar.google.com/citations?user=8MshEYoAAAAJ&hl=en" target="_blank" rel="noopener">Yuxia Wang</a><sup>9</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=xLSkCrIAAAAJ&hl=en" target="_blank">Salem Lahlou</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=xLSkCrIAAAAJ&hl=en" target="_blank" rel="noopener">Salem Lahlou</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=xdfWqboAAAAJ&hl=en" target="_blank">Veselin Stoyanov</a><sup>1</sup>,
+              <a href="https://scholar.google.com/citations?user=xdfWqboAAAAJ&hl=en" target="_blank" rel="noopener">Veselin Stoyanov</a><sup>1</sup>,
             </span>
             <span class="author-block">
               <a href="https://scholar.google.com/citations?user=quhi-K0AAAAJ&hl=en">Sophia Ananiadou</a><sup>10</sup>,
             </span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=DfXsKZ4AAAAJ&hl=en" target="_blank">Preslav Nakov</a><sup>1</sup>
+              <a href="https://scholar.google.com/citations?user=DfXsKZ4AAAAJ&hl=en" target="_blank" rel="noopener">Preslav Nakov</a><sup>1</sup>
             </span>
 
           </div>
 
+          <p class="author-note">* Co-second authors &nbsp; · &nbsp; † Corresponding author</p>
           <div class="is-size-6 publication-authors">
             <span class="author-block"><sup>1</sup>MBZUAI</span>
             <span class="author-block"><sup>2</sup>Syllogia</span>
@@ -151,15 +161,21 @@
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
-                <a href="https://arxiv.org/pdf/2506.02515" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://aclanthology.org/2026.acl-long.662.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
                   </span>
-                  <span>Paper</span>
+                  <span>Paper (PDF)</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="https://github.com/mbzuai-nlp/finchain" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://aclanthology.org/2026.acl-long.662.mp4" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-video"></i></span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/mbzuai-nlp/finchain" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fab fa-github"></i>
                   </span>
@@ -167,7 +183,7 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="https://huggingface.co/spaces/Usmansafder/finchain-space" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://huggingface.co/spaces/Usmansafder/finchain-space" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-rocket"></i>
                   </span>
@@ -180,6 +196,12 @@
                     <i class="fas fa-chart-line"></i>
                   </span>
                   <span>Leaderboard</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#BibTeX" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-quote-right"></i></span>
+                  <span>Cite</span>
                 </a>
               </span>
             </div>
@@ -198,7 +220,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Multi-step symbolic reasoning is essential for robust financial analysis; yet, current benchmarks largely overlook this capability. Existing datasets such as FinQA and ConvFinQA emphasize final numerical answers while neglecting the intermediate reasoning required for transparency and verification. To address this gap, we introduce FinChain, the first benchmark specifically designed for verifiable Chain-of-Thought (CoT) evaluation in finance. FinChain spans 58 topics across 12 financial domains, each represented by parameterized symbolic templates with executable Python traces that enable fully machine-verifiable reasoning and scalable, contamination-free data generation. To assess reasoning capacity, we propose ChainEval, a dynamic alignment metric that jointly evaluates both the final-answer correctness and the step-level reasoning consistency. Evaluating 26 leading LLMs reveals that even frontier proprietary systems exhibit clear limitations in symbolic financial reasoning, while domain-adapted and math-enhanced fine-tuned models substantially narrow this gap. Overall, FinChain exposes persistent weaknesses in multi-step financial reasoning and provides a foundation for developing trustworthy, interpretable, and verifiable financial AI.
+            Multi-step symbolic reasoning is essential for robust financial analysis; yet, current benchmarks largely overlook this capability. Existing datasets such as FinQA and ConvFinQA emphasize final numerical answers while neglecting the intermediate reasoning steps required for transparency and verification. To address this gap, we introduce FinChain, the first benchmark specifically designed for verifiable Chain-of-Thought evaluation in finance. FinChain spans 58 topics across 12 financial domains, each represented by parameterized symbolic templates with executable Python code that enable fully machine-verifiable reasoning and scalable, contamination-free data generation. To assess reasoning capacity, we propose ChainEval, a dynamic alignment measure that jointly evaluates both the final-answer correctness and the step-level reasoning consistency. Our evaluation of 26 leading LLMs reveals that even frontier LLMs exhibit clear limitations in symbolic financial reasoning, while domain-adapted and math-enhanced fine-tuned models can substantially narrow this gap. Overall, FinChain exposes persistent weaknesses in multi-step financial reasoning and provides a foundation for developing trustworthy, interpretable, and verifiable financial AI. This project is available at <a href="https://github.com/mbzuai-nlp/finchain">https://github.com/mbzuai-nlp/finchain.git</a>.
           </p>
         </div>
       </div>
@@ -210,9 +232,9 @@
   <div class="container is-max-desktop">
     <br>
     <div class="hero-body">
-        <img src="./static/images/finchain-taxonomy.png" alt="FINCHAIN Taxonomy of 12 financial domains and 54 topics" />
+        <img src="./static/images/finchain-taxonomy.png" alt="FinChain taxonomy of 12 financial domains and 58 topics" />
       <h2 class="subtitle has-text-centered">
-          FINCHAIN's comprehensive taxonomy covers 12 financial domains and 58 distinct topics.
+          12 financial domains · 58 topics · 290 templates · 2,900 problems
       </h2>
     </div>
   </div>
@@ -229,17 +251,16 @@
                     <div class="column">
                       <div class="content has-text-justified">
                           <p>
-                              The benchmark is built upon a comprehensive financial taxonomy of <strong>58 distinct topics</strong> across <strong>12 financial domains</strong>. For each topic, we developed five parameterized templates of varying complexity (two easy, two intermediate, and one advanced). This tiered structure is designed to systematically evaluate how a model's reasoning capabilities hold up as the number of required steps and the depth of financial knowledge increase. Each template generates problems with symbolic variables and includes an <strong>executable Python code trace</strong> for the entire solution. This design is crucial as it ensures full <strong>machine-verifiability</strong>, allowing every intermediate calculation to be automatically checked to instantly detect flawed or incomplete reasoning.
+                              For each of the <strong>58 topics</strong>, we wrote five Python templates covering two basic problems, two intermediate problems and one advanced problem. Each template generates a question and a worked solution from the same inputs. We sampled ten problems per template for the benchmark.
                           </p>
                           <p>
-                              To guarantee the highest quality and professional accuracy, every template underwent a rigorous <strong>multi-stage verification</strong> process led by a team of ten financial experts from both industry and academia. The process began with a pilot study where all annotators reviewed a common set of templates to align their evaluation standards. Using a custom annotation platform, each expert was then tasked with validating the financial logic, mathematical correctness, and clarity of the remaining templates. If a template was deemed incorrect, the expert had to categorize the flaw using specific issue tags and provide a minimal code correction. This meticulous
-                              <strong>human-in-the-the-loop</strong> process resulted in the identification and fixing of flaws in 10% of the initial templates.
+                              We validated the templates in code and worked with ten financial experts to review the questions and calculations. After a shared pilot, reviewers checked the remaining templates independently. The <a href="https://github.com/mbzuai-nlp/finchain#generate-a-problem">compound interest example</a> shows how to generate a problem and check its solution.
                           </p>
                       </div>
                   </div>
                     <div class="column has-text-centered">
                         <img src="./static/images/template-example.png" alt="Example of a FINCHAIN symbolic template for compound interest problems." style="max-width: 70%;">
-                         <p class="is-size-7" style="margin-top: 8px;"><i>Figure 2: Symbolic template for generating compound interest problems.</i></p>
+                         <p class="is-size-7" style="margin-top: 8px;"><i>A template for compound interest problems.</i></p>
                     </div>
                 </div>
             </div>
@@ -253,14 +274,10 @@
     <div class="container is-max-desktop">
         <div class="columns is-centered">
             <div class="column is-four-fifths">
-                <h2 class="title is-3 has-text-centered">The CHAINEVAL Evaluation Framework</h2>
-                <div class="content has-text-justified">
-                    <p>
-                        To enable a rigorous and holistic evaluation, we propose <strong>CHAINEVAL</strong>, a framework that assesses model outputs on two critical axes: the correctness of the final answer and the faithfulness of the intermediate reasoning steps. At its core, CHAINEVAL uses <strong>Dynamic Time Warping (DTW)</strong>, an algorithm that intelligently finds the optimal alignment between the sequence of steps in a model's solution and the ground-truth trace. This approach is highly robust, as it can naturally handle common variations where a model might combine, skip, or slightly reorder steps while still maintaining the overall logical flow.
-                    </p>
-                    <p>
-                        The quality of the alignment is driven by a unique <strong>gated score</strong> calculated for each pair of steps. To be considered a strong match, a generated step must satisfy two conditions simultaneously: its textual explanation must be semantically similar to the gold step (measured via cosine similarity), and its intermediate numerical result must match the correct value (allowing for a 5% relative tolerance to account for rounding errors). This "gating" mechanism is strict hence a step with a perfect explanation but a flawed calculation receives a score of zero for that alignment. The final CHAINEVAL score is a normalized value representing the quality of the best alignment path, offering a single, holistic measure of reasoning coherence from start to finish. This step-by-step verification provides a much deeper insight into a model's true reasoning capabilities than simply checking if the final answer is correct.
-                    </p>
+                <h2 class="title is-3 has-text-centered">How ChainEval works</h2>
+                <div class="content">
+                    <p>Two solutions can reach the same answer through different calculations. ChainEval uses dynamic time warping to align the steps in a model response with those in a reference solution. It compares both the meaning of the steps and their intermediate results.</p>
+                    <p>In <a href="https://aclanthology.org/2026.acl-long.662.pdf#page=5">Equation 8</a>, step alignment accounts for 90% of the score and final-answer correctness (FAC) accounts for 10%. The <a href="https://github.com/mbzuai-nlp/finchain#interpret-the-scores">evaluation guide</a> explains the released code and its defaults.</p>
                 </div>
             </div>
         </div>
@@ -270,37 +287,23 @@
 <hr>
 
 <section class="section">
-    <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Results</h2>
-        <div class="columns is-centered">
-            <div class="column is-four-fifths">
-                <div class="content has-text-justified">
-                    <p>
-                        Our experiments on 26 LLMs reveal a clear performance hierarchy. Frontier proprietary models like <strong>Gemini 2.5 Pro</strong>, <strong>Claude Sonnet 4.5</strong>, and <strong>Claude Sonnet 4</strong> consistently achieve the highest accuracy, demonstrating superior and more balanced reasoning across all financial domains and difficulty levels. However, fine-tuning proves to be a highly effective strategy for smaller, open-source models. Domain-specific models like <strong>Fin-R1</strong> and math-enhanced models like <strong>Mathstral</strong> significantly narrow the performance gap, sometimes outperforming larger systems in their specialized areas. Despite these gains, all models struggle as task complexity increases, with the performance of fine-tuned models degrading more sharply than their proprietary counterparts, highlighting that a significant challenge remains in achieving robust, multi-step symbolic reasoning.
-                    </p>
-                </div>
-            </div>
-        </div>
-        
-        <h3 class="title is-4 has-text-centered">Overall Model Performance</h3>
-        <div class="has-text-centered" style="margin-bottom: 2rem;">
-            <img src="./static/images/results_table.png" alt="Table showing zero-shot performance of various LLMs on the FINCHAIN benchmark." style="max-width: 60%; height: auto; border: 1px solid #dbdbdb;">
-             <p class="is-size-7" style="margin-top: 8px;"><i>Table 1: Zero-shot performance across financial, mathematical, and general reasoning benchmarks.</i></p>
-        </div>
-        
-        <div class="columns is-vcentered" style="margin-top: 3rem;">
-            <div class="column has-text-centered">
-                <h4 class="title is-5">Performance on Random Samples</h4>
-                <img src="./static/images/random_results_table.png" alt="Table showing performance of various LLMs over 200 random samples using ChainEval and ROUGE R₂" style="max-width: 80%;">
-                <p class="is-size-7" style="margin-top: 8px;"><i>Table 2: </i> Performance of various LLMs over 200 random samples using ChainEval and ROUGE R₂.</p>
-            </div>
-            <div class="column has-text-centered">
-                <h4 class="title is-5">Performance Across Difficulty Levels</h4>
-                <img src="./static/images/difficulty_performance.png" alt="Bar chart showing model performance across basic, intermediate, and advanced difficulty levels.">
-                <p class="is-size-7" style="margin-top: 8px;"><i>Figure 3: CHAINEVAL score across difficulty levels.</i></p>
-            </div>
-        </div>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths content">
+        <h2 class="title is-3 has-text-centered">Published results</h2>
+        <p>On the full benchmark, Fin-o1 and Fin-R1 differed by just 0.03 percentage points in final-answer correctness. Their ChainEval scores differed by 16.64 points.</p>
+        <table class="table result-table">
+          <caption>Two finance models from <a href="https://aclanthology.org/2026.acl-long.662.pdf#page=6">Table 2</a></caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">FAC</th><th scope="col">ChainEval</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fin-o1 (8B)</th><td>52.79%</td><td>41.50</td></tr>
+            <tr><th scope="row">Fin-R1 (7B)</th><td>52.76%</td><td>58.14</td></tr>
+          </tbody>
+        </table>
+        <p>The <a href="leaderboard.html">interactive leaderboard</a> lists all 25 models evaluated on 2,900 problems. It reports the 200-problem comparison with Grok 4 Heavy separately, as in <a href="https://aclanthology.org/2026.acl-long.662.pdf#page=23">Table 9</a>.</p>
+      </div>
     </div>
+  </div>
 </section>
 
 <hr>
@@ -312,29 +315,64 @@
                 <h2 class="title is-3 has-text-centered">Application Preview</h2>
                 <div class="content has-text-justified" style="margin-top: -1rem; margin-bottom: 2rem;">
                     <p>
-                        The application provides an interactive interface to explore the FINCHAIN benchmark. Users can generate unique question-answer pairs from the library of predefined templates. Any generated question can then be passed to a language model to test its reasoning capabilities, allowing for a direct, side-by-side comparison of the model's generated solution against the original, verifiable solution from the benchmark. 
-                        You can explore the interactive application <strong><a href="https://huggingface.co/spaces/Usmansafder/finchain-space" target="_blank">here</a></strong>.
+                        The <a href="https://huggingface.co/spaces/Usmansafder/finchain-space">Hugging Face Space</a> lets you generate a question and compare a model response with the reference solution. You can also <a href="https://github.com/mbzuai-nlp/finchain#generate-a-problem">run the generators locally</a>.
                     </p>
                 </div>
                 
                   <img src="./static/images/hugging-space-preview.png" 
                       alt="Screenshot of the FINCHAIN application preview"
                       style="width: 70%; height: auto;">
-                  <p class="is-size-7" style="margin-top: 8px;"><i>Figure 4: A preview of the interactive FINCHAIN application.</i></p>
+                  <p class="is-size-7" style="margin-top: 8px;"><i>A generated problem and its reference solution.</i></p>
             </div>
         </div>
-        </div>
+    </div>
 </section>
 
 
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{xie2025finchain,
-  title={FINCHAIN: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning},
-  author={Xie, Zhuohan and Orel, Daniil and Thareja, Rushil and Sahnan, Dhruv and Madmoun, Hachem and Zhang, Fan and Banerjee, Debopriyo and Georgiev, Georgi and Peng, Xueqing and Qian, Lingfei and others},
-  journal={arXiv preprint},
-  year={2025}
+    <h2 class="title">Citation</h2>
+    <p><a href="https://aclanthology.org/2026.acl-long.662/">ACL Anthology</a> · <a href="https://doi.org/10.18653/v1/2026.acl-long.662">DOI</a> · <a href="https://aclanthology.org/2026.acl-long.662.bib">Download BibTeX</a> · <a href="https://arxiv.org/abs/2506.02515">Preprint</a></p>
+    <pre><code>@inproceedings{xie-etal-2026-finchain,
+    title = "{F}in{C}hain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning",
+    author = "Xie, Zhuohan  and
+      Orel, Daniil  and
+      Thareja, Rushil  and
+      Sahnan, Dhruv  and
+      Madmoun, Hachem  and
+      Zhang, Fan  and
+      Banerjee, Debopriyo  and
+      Georgiev, Georgi Nenkov  and
+      Peng, Xueqing  and
+      Qian, Lingfei  and
+      Huang, Jimin  and
+      Su, Jinyan  and
+      Singh, Aaryamonvikram  and
+      Xing, Rui  and
+      Elbadry, Rania  and
+      Xu, Chen  and
+      Li, Haonan  and
+      Koto, Fajri  and
+      Koychev, Ivan  and
+      Chakraborty, Tanmoy  and
+      Wang, Yuxia  and
+      Lahlou, Salem  and
+      Stoyanov, Veselin  and
+      Ananiadou, Sophia  and
+      Nakov, Preslav",
+    editor = "Liakata, Maria  and
+      Moreira, Viviane P.  and
+      Zhang, Jiajun  and
+      Jurgens, David",
+    booktitle = "Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.acl-long.662/",
+    doi = "10.18653/v1/2026.acl-long.662",
+    pages = "14529--14553",
+    ISBN = "979-8-89176-390-6"
 }</code></pre>
   </div>
 </section>
